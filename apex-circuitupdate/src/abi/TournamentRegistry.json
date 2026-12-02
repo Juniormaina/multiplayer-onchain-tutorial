@@ -1,0 +1,195 @@
+[
+  {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "uint256", "name": "id", "type": "uint256" },
+      { "indexed": false, "internalType": "string", "name": "name", "type": "string" },
+      { "indexed": false, "internalType": "uint256", "name": "entryFee", "type": "uint256" },
+      { "indexed": false, "internalType": "uint256", "name": "trackId", "type": "uint256" }
+    ],
+    "name": "TournamentCreated",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "uint256", "name": "id", "type": "uint256" },
+      { "indexed": true, "internalType": "address", "name": "player", "type": "address" },
+      { "indexed": false, "internalType": "uint256", "name": "fee", "type": "uint256" }
+    ],
+    "name": "Entered",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "uint256", "name": "tournamentId", "type": "uint256" },
+      { "indexed": true, "internalType": "address", "name": "winner", "type": "address" },
+      { "indexed": false, "internalType": "address[]", "name": "players", "type": "address[]" },
+      { "indexed": false, "internalType": "uint256", "name": "pointsAwarded", "type": "uint256" }
+    ],
+    "name": "RaceResult",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "uint256", "name": "id", "type": "uint256" },
+      { "indexed": true, "internalType": "address", "name": "topPlayer", "type": "address" },
+      { "indexed": false, "internalType": "uint256", "name": "payout", "type": "uint256" }
+    ],
+    "name": "TournamentSettled",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "platformFeeBps",
+    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "string", "name": "name", "type": "string" },
+      { "internalType": "uint256", "name": "trackId", "type": "uint256" },
+      { "internalType": "uint256", "name": "entryFee", "type": "uint256" },
+      { "internalType": "uint256", "name": "durationSeconds", "type": "uint256" }
+    ],
+    "name": "createTournament",
+    "outputs": [{ "internalType": "uint256", "name": "id", "type": "uint256" }],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "uint256", "name": "tournamentId", "type": "uint256" }],
+    "name": "enter",
+    "outputs": [],
+    "stateMutability": "payable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "tournamentId", "type": "uint256" },
+      { "internalType": "address[]", "name": "players", "type": "address[]" },
+      { "internalType": "address", "name": "winner", "type": "address" }
+    ],
+    "name": "submitTournamentRace",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "tournamentId", "type": "uint256" },
+      { "internalType": "address", "name": "topPlayer", "type": "address" }
+    ],
+    "name": "settle",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "uint256", "name": "id", "type": "uint256" }],
+    "name": "getTournament",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "string", "name": "name", "type": "string" },
+          { "internalType": "address", "name": "organizer", "type": "address" },
+          { "internalType": "uint256", "name": "trackId", "type": "uint256" },
+          { "internalType": "uint256", "name": "entryFee", "type": "uint256" },
+          { "internalType": "uint256", "name": "prizePool", "type": "uint256" },
+          { "internalType": "uint256", "name": "startTime", "type": "uint256" },
+          { "internalType": "uint256", "name": "endTime", "type": "uint256" },
+          { "internalType": "bool", "name": "active", "type": "bool" },
+          { "internalType": "bool", "name": "settled", "type": "bool" },
+          { "internalType": "address[]", "name": "entrants", "type": "address[]" }
+        ],
+        "internalType": "struct TournamentRegistry.Tournament",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "uint256", "name": "id", "type": "uint256" }],
+    "name": "getEntrants",
+    "outputs": [{ "internalType": "address[]", "name": "", "type": "address[]" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "address", "name": "player", "type": "address" }],
+    "name": "getStats",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "uint256", "name": "points", "type": "uint256" },
+          { "internalType": "uint256", "name": "wins", "type": "uint256" },
+          { "internalType": "uint256", "name": "races", "type": "uint256" },
+          { "internalType": "uint256", "name": "bestPlace", "type": "uint256" }
+        ],
+        "internalType": "struct TournamentRegistry.PlayerStats",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "leaderboardLength",
+    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "uint256", "name": "index", "type": "uint256" }],
+    "name": "getLeaderboardPlayer",
+    "outputs": [
+      { "internalType": "address", "name": "", "type": "address" },
+      {
+        "components": [
+          { "internalType": "uint256", "name": "points", "type": "uint256" },
+          { "internalType": "uint256", "name": "wins", "type": "uint256" },
+          { "internalType": "uint256", "name": "races", "type": "uint256" },
+          { "internalType": "uint256", "name": "bestPlace", "type": "uint256" }
+        ],
+        "internalType": "struct TournamentRegistry.PlayerStats",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalTournaments",
+    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "uint256", "name": "bps", "type": "uint256" }],
+    "name": "setPlatformFeeBps",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "withdrawPlatform",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  }
+]
